@@ -9,8 +9,9 @@ from fastapi_cache.decorator import cache
 from pydantic import BaseModel
 from redis import asyncio
 from transformers import AutoModelForSequenceClassification, AutoTokenizer, pipeline
+from typing import List, Dict
 
-model_path = "./distilbert-base-uncased-finetuned-sst2"
+model_path = os.path.join(os.getcwd(),"distilbert-base-uncased-finetuned-sst2")
 model = AutoModelForSequenceClassification.from_pretrained(model_path)
 tokenizer = AutoTokenizer.from_pretrained(model_path)
 classifier = pipeline(
@@ -39,16 +40,16 @@ sub_application_sentiment_predict = FastAPI(lifespan=lifespan)
 
 
 class SentimentRequest(BaseModel):
-    pass
+    text: List[str]
 
 
 class Sentiment(BaseModel):
-    pass
-
+    label: str
+    score: float
 
 class SentimentResponse(BaseModel):
     # ... [Sentiment]
-    pass
+    predictions: List[List[Sentiment]]
 
 
 @sub_application_sentiment_predict.post(

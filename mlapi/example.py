@@ -1,8 +1,10 @@
 from transformers import AutoModelForSequenceClassification, AutoTokenizer, pipeline
+import os
 
 text = "Welcome to the project!"
 
-model_path = "./distilbert-base-uncased-finetuned-sst2"
+model_path = os.path.join(os.getcwd(),"src/distilbert-base-uncased-finetuned-sst2")
+print(model_path)
 model = AutoModelForSequenceClassification.from_pretrained(model_path)
 tokenizer = AutoTokenizer.from_pretrained(model_path)
 classifier = pipeline(
@@ -12,4 +14,4 @@ classifier = pipeline(
     device=-1,
     top_k=None,
 )
-print(classifier(text))
+print(type(classifier(text)[0][0]))
