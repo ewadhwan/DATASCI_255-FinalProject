@@ -17,3 +17,12 @@ spec:
             host: lab-prediction-service
             port:
               number: 8000
+  http:
+    - match:
+        - uri:
+            prefix: /project
+      route:
+        - destination:
+            host: project-prediction-service
+            port:
+              number: 8080

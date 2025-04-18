@@ -7,3 +7,5 @@ resources:
   - deployment-redis.yaml
   - service-lab4.yaml
   - service-redis.yaml
+  - deployment-project.yaml
+  - service-project.yaml

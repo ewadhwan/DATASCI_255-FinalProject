@@ -5,7 +5,11 @@ resources:
   - ../../base
   - virtual-service.yaml
   - hpa-api.yaml
+  - hpa-api-project.yaml
 images:
   - name: lab4
     newName: 650251712107.dkr.ecr.us-west-2.amazonaws.com/ewadhwan/lab
     newTag: 7ba3038
+  - name: project
+    newName: 650251712107.dkr.ecr.us-west-2.amazonaws.com/ewadhwan/project
+    newTag: latest
