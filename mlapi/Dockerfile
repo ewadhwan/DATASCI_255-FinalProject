@@ -1,6 +1,5 @@
 #set up argument to hold working directory
 ARG APP_DIR=/mlapi
-ENV BUILDX_NO_DEFAULT_ATTESTATIONS=1
 #use python 3.11 slim as base image because lightweight and project requires python 3.11
 #create the virtual environment
 FROM python:3.11-slim AS venv
@@ -32,5 +31,5 @@ COPY --from=venv ${APP_DIR}/venv ${APP_DIR}/venv/
 ENV PATH ${APP_DIR}/venv/bin:$PATH
 WORKDIR ${APP_DIR}
 COPY ./src ./
-CMD ["python", "-m", "uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "8080"]
+CMD ["python", "-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8080"]
 

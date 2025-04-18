@@ -2,7 +2,7 @@ from contextlib import AsyncExitStack
 
 from fastapi import FastAPI
 
-from src.sentiment_predict import lifespan, sub_application_sentiment_predict
+from sentiment_predict import lifespan, sub_application_sentiment_predict
 
 
 async def main_lifespan(app: FastAPI):
