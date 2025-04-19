@@ -10,7 +10,7 @@ export TAG=$(git rev-parse --short HEAD)
 
 aws ecr get-login-password --region us-west-2 --profile ucberkeley-student | docker login --username AWS --password-stdin 650251712107.dkr.ecr.us-west-2.amazonaws.com
 
-docker tag lab4:latest ${IMAGE_FQDN}:${TAG}
+docker tag project:latest ${IMAGE_FQDN}:${TAG}
 docker push ${IMAGE_FQDN}:${TAG}
 # The export is important so that is available to a subcommand such as the one called by yq
 
