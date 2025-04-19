@@ -25,10 +25,10 @@ spec:
           resources:
             requests:
               cpu: 200m
-              memory: 5000Mi
+              memory: 2000Mi
             limits:
               cpu: 1000m
-              memory: 7000Mi
+              memory: 2100Mi
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
@@ -51,7 +51,7 @@ spec:
               scheme: HTTP
               path: /project/health
               port: 8080
-            failureThreshold: 30
+            failureThreshold: 15
             periodSeconds: 20
       initContainers:
         - name: init-verify-redis-service-dns
